@@ -72,7 +72,7 @@
         </a-popover>
       </li>
       <li>
-        <a-tooltip :content="isFullscreen ? $t('settings.navbar.screen.toExit') : $t('settings.navbar.screen.toFull')">
+        <a-tooltip :content="isFullscreen ? t('settings.navbar.screen.toExit') : t('settings.navbar.screen.toFull')">
           <a-button class="nav-btn" type="outline" :shape="'circle'" @click="toggleFullScreen">
             <template #icon>
               <icon-fullscreen-exit v-if="isFullscreen" />
@@ -82,7 +82,7 @@
         </a-tooltip>
       </li>
       <li>
-        <a-tooltip :content="$t('settings.title')">
+        <a-tooltip :content="t('settings.title')">
           <a-button class="nav-btn" type="outline" :shape="'circle'" @click="setVisible">
             <template #icon>
               <icon-settings />
@@ -102,59 +102,36 @@
                 <span>开源地址</span>
               </a-space>
             </a-doption>
-            <a-doption>
-              <a-space @click="switchRoles">
-                <icon-tag />
-                <span>
-                  {{ $t('messageBox.switchRoles') }}
-                </span>
-              </a-space>
-            </a-doption>
-            <a-doption>
-              <a-space @click="$router.push({ name: 'info' })">
-                <icon-user />
-                <span>
-                  {{ $t('messageBox.userCenter') }}
-                </span>
-              </a-space>
-            </a-doption>
-            <a-doption>
-              <a-space @click="$router.push({ name: 'setting' })">
-                <icon-settings />
-                <span>
-                  {{ $t('messageBox.userSettings') }}
-                </span>
-              </a-space>
-            </a-doption>
+
             <a-doption>
               <a-space @click="open('/shop-vite')">
                 <icon-tag />
-                <span>shop vite 付费版本</span>
+                <span>shop vite</span>
               </a-space>
             </a-doption>
             <a-doption>
               <a-space @click="open('/admin-plus')">
                 <icon-tag />
-                <span>admin plus 付费版本</span>
+                <span>admin plus</span>
               </a-space>
             </a-doption>
             <a-doption>
               <a-space @click="open('/admin-pro')">
                 <icon-tag />
-                <span>admin pro 付费版本</span>
+                <span>admin pro</span>
               </a-space>
             </a-doption>
             <a-doption>
               <a-space @click="open('/vue-admin-better')">
                 <icon-tag />
-                <span>admin better 开源版</span>
+                <span>admin better</span>
               </a-space>
             </a-doption>
             <a-doption>
               <a-space @click="handleLogout">
                 <icon-export />
                 <span>
-                  {{ $t('messageBox.logout') }}
+                  {{ t('messageBox.logout') }}
                 </span>
               </a-space>
             </a-doption>
@@ -173,7 +150,10 @@ import { useAppStore, useUserStore } from '@/store'
 import { Message } from '@arco-design/web-vue'
 import { useDark, useFullscreen, useToggle } from '@vueuse/core'
 import { computed, inject, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import MessageBox from '../message-box/index.vue'
+
+const { t } = useI18n()
 
 const appStore = useAppStore()
 const userStore = useUserStore()
